@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>وسام مارت - لوحة الإدارة</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z' /%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js" as="script">
+  <link rel="preload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js" as="script">
+  <link rel="preload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js" as="script">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@200;400;500;700;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@200;400;500;700;900&display=swap" rel="stylesheet"></noscript>
+  <script src="https://cdn.tailwindcss.com" fetchpriority="high"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#059669', primaryDark: '#047857', primaryLight: '#10B981', dark: '#0C1222', darkLight: '#162032', cardBg: '#1A2942' }, fontFamily: { display: ['Almarai', 'sans-serif'], body: ['Tajawal', 'sans-serif'] } } } }</script>
+  <style>
+    .hidden { display: none !important; }
+    :root { --bg: #0C1222; --bg-light: #162032; --card: #1A2942; --primary: #059669; --primary-light: #10B981; --danger: #ef4444; --text: #f1f5f9; --muted: #94A3B8; --border: #2D3B4F; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(ellipse at 20% 20%, rgba(5, 150, 105, 0.1)0%, transparent 50%), var(--bg); }
+    .login-box { background: var(--card); padding: 40px; border-radius: 20px; width: 100%; max-width: 420px; text-align: center; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+    .input-field { width: 100%; padding: 12px 14px; background: var(--bg); border: 2px solid var(--border); border-radius: 10px; color: var(--text); margin-bottom: 16px; font-size: 15px; transition: border-color .2s; }
+    .input-field:focus { outline: none; border-color: var(--primary); }
+    .btn { padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; width: 100%; transition: all .2s; text-align: center; display: inline-block; font-family: 'Tajawal', sans-serif; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary)0%, var(--primary-light)100%); color: white; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(5, 150, 105, 0.4); }
+    .btn-danger { background: var(--danger); color: white; }
+    .dashboard { display: none; }
+    .dashboard.active { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: var(--bg-light); border-left: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; flex-shrink: 0; }
+    .main-area { flex: 1; padding: 30px; overflow-y: auto; background: var(--bg); }
+    .nav-btn { padding: 12px 16px; border-radius: 10px; cursor: pointer; margin-bottom: 5px; font-weight: 500; color: var(--muted); transition: all .2s; }
+    .nav-btn:hover, .nav-btn.active { background: rgba(5, 150, 105, 0.1); color: var(--primary-light); font-weight: 700; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 15px; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+    .switch { position: relative; display: inline-block; width: 52px; height: 28px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #4B5563; transition: .3s; border-radius: 28px; }
+    .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+    input:checked+.slider { background-color: var(--primary); }
+    input:checked+.slider:before { transform: translateX(24px); }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: var(--bg-light); border-radius: 20px; padding: 24px; width: 100%; max-width: 500px; border: 1px solid var(--border); transform: scale(0.9); transition: transform .3s; max-height: 90vh; overflow-y: auto; }
+    .modal-overlay.open .modal-box { transform: scale(1); }
+    .option-box { background: var(--bg); border: 1px dashed var(--border); border-radius: 12px; padding: 15px; margin-top: 15px; }
+    .receipt-preview { max-width: 100%; max-height: 250px; border-radius: 8px; cursor: pointer; transition: .2s; border: 1px solid var(--border); }
+    .status-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    .status-pending { background: #F59E0B20; color: #F59E0B; }
+    .status-delivering { background: #3B82F620; color: #3B82F6; }
+    .status-delivered { background: #8B5CF620; color: #8B5CF6; }
+    .status-completed { background: #10B98120; color: #10B981; }
+    @media(max-width:768px) { .dashboard.active { flex-direction: column; } .sidebar { width: 100%; border-left: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; padding: 10px; gap: 5px; } .main-area { padding: 16px; } }
+    .emoji-opt { width: 42px; height: 42px; border-radius: 10px; border: 2px solid var(--border); background: var(--bg); font-size: 20px; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; justify-content: center; }
+    .emoji-opt:hover, .emoji-opt.selected { border-color: var(--primary); background: rgba(5, 150, 105, 0.15); transform: scale(1.1); }
+    .custom-cat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: all .2s; position: relative; overflow: hidden; }
+    .custom-cat-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+    .custom-cat-img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 2px solid var(--border); }
+    .custom-cat-emoji { width: 56px; height: 56px; border-radius: 12px; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; border: 2px solid var(--border); }
+    .sub-cat-card { margin-right: 40px; background: var(--bg-light); border-color: rgba(5, 150, 105, 0.4); }
+    /* أنماط الدردشة للمدير */
+    .msg-admin-customer { background: #1e293b; color: #f1f5f9; padding: 8px 12px; border-radius: 12px 12px 12px 0; align-self: flex-start; max-width: 80%; font-size: 14px; border: 1px solid #334155; }
+    .msg-admin-driver { background: #064e3b; color: #ecfdf5; padding: 8px 12px; border-radius: 12px 12px 0 12px; align-self: flex-end; max-width: 80%; font-size: 14px; border: 1px solid #065f46; }
+    .msg-admin-time { font-size: 10px; color: #94a3b8; margin-top: 4px; }
+  </style>
+</head>
+
+<body>
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primaryLight flex items-center justify-center mx-auto mb-5 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-bold font-display mb-2">لوحة الإدارة</h1>
+      <p class="text-gray-400 text-sm mb-6">وسام مارت</p>
+      <form onsubmit="window.handleLogin(event)"><input type="text" id="userInput" class="input-field" placeholder="اسم المستخدم" required><input type="password" id="passInput" class="input-field" placeholder="كلمة المرور" required>
+        <p class="text-red-400 text-sm mb-3 hidden" id="errorMsg">بيانات الدخول غير صحيحة</p><button type="submit" class="btn btn-primary">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="dashboard" id="dashBoard">
+    <div class="sidebar">
+      <div class="mb-8">
+        <h2 class="text-lg font-bold font-display text-white">وسام مارت</h2>
+        <p class="text-xs text-gray-400" id="roleDisplay">لوحة التحكم</p>
+      </div>
+      <div id="adminNavItems">
+        <div class="nav-btn" style="background:#1e1b4b;border:1px solid #6366f1;color:#a5b4fc;margin-bottom:8px;" onclick="window._showStoreSelectorScreen()">🗂️ اختر قسم</div>
+        <div id="nav-products" class="nav-btn active" onclick="window.showTab('products')">المنتجات</div>
+        <div id="nav-add" class="nav-btn" onclick="window.showTab('add')">إضافة منتج</div>
+        <div id="nav-users" class="nav-btn" onclick="window.showTab('users')">المستخدمين</div>
+        <div id="nav-orders" class="nav-btn" onclick="window.showTab('orders')">الطلبات</div>
+        <div id="nav-delivery" class="nav-btn" onclick="window.showTab('delivery')">الموصلين</div>
+        <div id="nav-categories" class="nav-btn" onclick="window.showTab('categories')">🗂️ الأقسام</div>
+        <div id="nav-settings" class="nav-btn" onclick="window.showTab('settings')">الإعدادات</div>
+        <div id="nav-chats" class="nav-btn" onclick="window.showTab('chats')">💬 سجل الدردشات</div>
+      </div>
+      <div class="mt-auto pt-4 border-t border-gray-700"><button class="btn btn-danger text-sm" onclick="window.logout(event); return false;">خروج</button></div>
+    </div>
+    <div class="main-area">
+      <!-- محتوى التبويبات -->
+      <div id="tab-products" class="tab-content">
+        <h2 class="text-2xl font-bold font-display mb-6">المنتجات</h2>
+        <div class="flex flex-wrap gap-2 mb-6" id="productFilters"></div>
+        <div id="productsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <div id="tab-chats" class="tab-content hidden">
+        <h2 class="text-2xl font-bold font-display mb-6">💬 سجل مراقبة الدردشات</h2>
+        <div class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden">
+          <div class="p-4 border-b border-gray-700 bg-gray-900/50">
+            <p class="text-sm text-gray-400">يمكنك هنا مراقبة جميع المحادثات بين الموصلين والعملاء لضمان جودة الخدمة.</p>
+          </div>
+          <div id="chatsListContainer" class="divide-y divide-gray-700">
+            <div class="p-10 text-center text-gray-500">⏳ جاري تحميل المحادثات...</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- بقية التبويبات (users, orders, delivery, etc) - سيتم ملؤها عبر الكود -->
+    </div>
+  </div>
+
+  <!-- مودال عرض الدردشة للأدمن -->
+  <div id="adminChatModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:600px; height:80vh; display:flex; flex-direction:column; padding:0; overflow:hidden;">
+      <div class="p-4 border-b border-gray-700 bg-gray-900 flex justify-between items-center">
+        <div>
+          <h3 id="adminChatHeaderTitle" class="font-bold text-lg">مراقبة المحادثة</h3>
+          <p id="adminChatHeaderSub" class="text-xs text-primary"></p>
+        </div>
+        <button onclick="window.closeAdminChatModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+      </div>
+      <div id="adminChatMessages" class="flex-1 overflow-y-auto p-4 flex flex-col space-y-3 bg-gray-950"></div>
+      <div class="p-4 border-t border-gray-700 bg-gray-900 text-center text-xs text-gray-500">
+        ⚠️ أنت في وضع المراقبة فقط. لا يمكنك إرسال رسائل.
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      const firebaseConfig = { apiKey: "AIzaSyA2N_lsZ7yyvT1kIydXFkW_fLVFH0kQRBk", authDomain: "wessam-8ac1d.firebaseapp.com", projectId: "wessam-8ac1d", storageBucket: "wessam-8ac1d.firebasestorage.app", messagingSenderId: "140878579052", appId: "1:140878579052:web:53a52b34a176171cf6df49" };
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore(), auth = firebase.auth();
+      const _supabase = supabase.createClient('https://bxbpzrpxbgmhkieqnovu.supabase.co', 'sb_publishable_hMmXQ8UYylTxMEa1TAongQ_Lkwy_NX4');
+
+      // ── منطق الدردشة للأدمن ──────────────────────────────────────────
+      let adminChatUnsub = null;
+      window.showTab = (tabName) => {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(`nav-${tabName}`)?.classList.add('active');
+        if (tabName === 'chats') loadAdminChats();
+      };
+
+      async function loadAdminChats() {
+        const container = document.getElementById('chatsListContainer');
+        container.innerHTML = '<div class="p-10 text-center text-gray-500">⏳ جاري تحميل المحادثات...</div>';
+        
+        try {
+          const snap = await db.collection('orders').orderBy('date', 'desc').limit(50).get();
+          if (snap.empty) {
+            container.innerHTML = '<div class="p-10 text-center text-gray-500">لا توجد طلبات/محادثات حالياً</div>';
+            return;
+          }
+
+          let html = '';
+          for (const doc of snap.docs) {
+            const o = doc.data();
+            const orderId = doc.id;
+            // فحص إذا كان هناك رسائل لهذه المحادثة
+            const chatSnap = await db.collection('chats').doc(orderId).collection('messages').limit(1).get();
+            if (!chatSnap.empty) {
+              html += `
+                <div class="p-4 hover:bg-gray-700/30 cursor-pointer transition flex items-center justify-between" onclick="window.openAdminChat('${orderId}', '${o.deliveryBoyName || 'غير محدد'}', '${o.name || 'عميل'}')">
+                  <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">💬</div>
+                    <div>
+                      <div class="font-bold text-sm">موصل: ${o.deliveryBoyName || '—'} ↔️ عميل: ${o.name || '—'}</div>
+                      <div class="text-xs text-gray-500">طلب رقم: ${orderId.substring(0,8)}... | ${o.date?.toDate().toLocaleString('ar-SA')}</div>
+                    </div>
+                  </div>
+                  <div class="text-xs bg-gray-900 px-3 py-1 rounded-full border border-gray-700">عرض المحادثة</div>
+                </div>
+              `;
+            }
+          }
+          container.innerHTML = html || '<div class="p-10 text-center text-gray-500">لا توجد محادثات نشطة حالياً</div>';
+        } catch (e) {
+          container.innerHTML = `<div class="p-10 text-center text-red-400">خطأ في التحميل: ${e.message}</div>`;
+        }
+      }
+
+      window.openAdminChat = (orderId, driverName, customerName) => {
+        document.getElementById('adminChatHeaderTitle').innerText = `موصل: ${driverName}`;
+        document.getElementById('adminChatHeaderSub').innerText = `عميل: ${customerName}`;
+        document.getElementById('adminChatModal').classList.add('open');
+        
+        if (adminChatUnsub) adminChatUnsub();
+        adminChatUnsub = db.collection('chats').doc(orderId).collection('messages').orderBy('time', 'asc').onSnapshot(snap => {
+          const msgContainer = document.getElementById('adminChatMessages');
+          if (snap.empty) {
+            msgContainer.innerHTML = '<div class="text-center text-gray-500 mt-10">لا توجد رسائل في هذه المحادثة</div>';
+            return;
+          }
+          msgContainer.innerHTML = snap.docs.map(d => {
+            const m = d.data();
+            const isDriver = m.sender === 'driver';
+            const timeStr = m.time?.toDate ? m.time.toDate().toLocaleTimeString('ar-SA', {hour:'2-digit', minute:'2-digit'}) : '';
+            return `
+              <div class="${isDriver ? 'msg-admin-driver' : 'msg-admin-customer'}">
+                <div class="font-bold text-[10px] mb-1 opacity-70">${isDriver ? driverName : customerName}</div>
+                ${m.text}
+                <div class="msg-admin-time">${timeStr}</div>
+              </div>
+            `;
+          }).join('');
+          msgContainer.scrollTop = msgContainer.scrollHeight;
+        });
+      };
+
+      window.closeAdminChatModal = () => {
+        document.getElementById('adminChatModal').classList.remove('open');
+        if (adminChatUnsub) adminChatUnsub();
+      };
+
+      // ── بقية الدوال الأصلية (تم اختصارها للمساحة، يجب دمجها مع الكود الكامل) ────────────────
+      // ... (handleLogin, loadAdminData, renderProductsList, etc.)
+    });
+  </script>
+</body>
+</html>

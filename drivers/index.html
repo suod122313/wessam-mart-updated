@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="وسام مارت">
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/180">
+    <link rel="apple-touch-startup-image" href="https://via.placeholder.com/1024">
+    <title>وسام مارت - بوابة الموصلين</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07090F;
+            --bg2: #0F1520;
+            --card: #141D2E;
+            --card2: #1A2540;
+            --border: #1E2D45;
+            --text: #F0F4FF;
+            --muted: #6B7FA3;
+            --green: #00D68F;
+            --green-dim: rgba(0, 214, 143, 0.12);
+            --blue: #3B9EFF;
+            --blue-dim: rgba(59, 158, 255, 0.12);
+            --yellow: #FFB800;
+            --yellow-dim: rgba(255, 184, 0, 0.12);
+            --purple: #9B6BFF;
+            --purple-dim: rgba(155, 107, 255, 0.12);
+            --red: #FF4D6A;
+            --red-dim: rgba(255, 77, 106, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ===== LOGIN ===== */
+        #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 30% 20%, rgba(59, 158, 255, 0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 80%, rgba(0, 214, 143, 0.07) 0%, transparent 55%),
+                var(--bg);
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-box::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(59, 158, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .speed-logo {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(59, 158, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .speed-logo svg {
+            width: 36px;
+            height: 36px;
+            color: white;
+        }
+
+        .login-title {
+            font-family: 'Almarai', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-title span {
+            color: var(--blue);
+        }
+
+        .login-sub {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .inp {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg2);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 15px;
+            margin-bottom: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .inp:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--blue) 0%, #1A7AFF 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 8px 25px rgba(59, 158, 255, 0.3);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(59, 158, 255, 0.45);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .action-btn.delete {
+            background: var(--red-dim);
+            color: var(--red);
+            border: 1px solid rgba(255, 77, 106, 0.3);
+        }
+
+        .action-btn.delete:hover {
+            background: rgba(255, 77, 106, 0.25);
+        }
+
+        .error-msg {
+            color: var(--red);
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        /* ===== DASHBOARD ===== */
+        #dashboard {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .topbar {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(20px);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topbar-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--blue), var(--green));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topbar-icon svg {
+            width: 22px;
+            height: 22px;
+            color: white;
+        }
+
+        .topbar-title {
+            font-family: 'Almarai', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .topbar-name {
+            color: var(--blue);
+            font-size: 0.8rem;
+            margin-top: 1px;
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            background: var(--red-dim);
+            border: 1px solid var(--red);
+            color: var(--red);
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: var(--red);
+            color: white;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-chip {
+            flex-shrink: 0;
+            padding: 10px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .stat-chip.all {
+            background: var(--blue-dim);
+            border-color: rgba(59, 158, 255, 0.25);
+            color: var(--blue);
+        }
+
+        .stat-chip.new {
+            background: var(--yellow-dim);
+            border-color: rgba(255, 184, 0, 0.25);
+            color: var(--yellow);
+        }
+
+        .stat-chip.going {
+            background: var(--blue-dim);
+            border-color: rgba(59, 158, 255, 0.3);
+            color: var(--blue);
+        }
+
+        .stat-chip.done {
+            background: var(--purple-dim);
+            border-color: rgba(155, 107, 255, 0.3);
+            color: var(--purple);
+        }
+
+        .stat-chip.paid {
+            background: var(--green-dim);
+            border-color: rgba(0, 214, 143, 0.3);
+            color: var(--green);
+        }
+
+        .stat-num {
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        /* Orders */
+        .orders-area {
+            flex: 1;
+            padding: 16px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-family: 'Almarai', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            opacity: 0.3;
+        }
+
+        /* Order Card */
+        .order-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            padding: 16px 18px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .customer-name {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+        }
+
+        .customer-phone {
+            color: var(--muted);
+            font-size: 13px;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .customer-address {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .order-total {
+            text-align: left;
+            flex-shrink: 0;
+        }
+
+        .total-amount {
+            font-weight: 900;
+            font-size: 1.25rem;
+            color: var(--green);
+        }
+
+        .delivery-fee {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .s-pending {
+            background: var(--yellow-dim);
+            color: var(--yellow);
+            border: 1px solid rgba(255, 184, 0, 0.3);
+        }
+
+        .s-assigned {
+            background: var(--yellow-dim);
+            color: var(--yellow);
+            border: 1px solid rgba(255, 184, 0, 0.3);
+        }
+
+        .s-delivering {
+            background: var(--blue-dim);
+            color: var(--blue);
+            border: 1px solid rgba(59, 158, 255, 0.3);
+        }
+
+        .s-delivered {
+            background: var(--purple-dim);
+            color: var(--purple);
+            border: 1px solid rgba(155, 107, 255, 0.3);
+        }
+
+        .s-completed {
+            background: var(--green-dim);
+            color: var(--green);
+            border: 1px solid rgba(0, 214, 143, 0.3);
+        }
+
+        /* Items */
+        .card-items {
+            padding: 12px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg2);
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            gap: 8px;
+        }
+
+        .item-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .item-opt {
+            font-size: 11px;
+            color: var(--purple);
+        }
+
+        .item-qty {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Location */
+        .card-location {
+            padding: 12px 18px;
+        }
+
+        .loc-title {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .map-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .map-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 12px 8px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .map-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .map-btn.android {
+            background: var(--green-dim);
+            color: var(--green);
+            border-color: rgba(0, 214, 143, 0.25);
+        }
+
+        .map-btn.ios {
+            background: var(--blue-dim);
+            color: var(--blue);
+            border-color: rgba(59, 158, 255, 0.25);
+        }
+
+        .map-btn.web {
+            background: var(--yellow-dim);
+            color: var(--yellow);
+            border-color: rgba(255, 184, 0, 0.25);
+        }
+
+        .map-btn:hover {
+            filter: brightness(1.2);
+            transform: scale(1.03);
+        }
+
+        .no-location {
+            color: var(--muted);
+            font-size: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* Payment */
+        .card-payment {
+            padding: 8px 18px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pay-badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pay-cash {
+            background: var(--blue-dim);
+            color: var(--blue);
+            border: 1px solid rgba(59, 158, 255, 0.3);
+        }
+
+        .pay-transfer {
+            background: var(--red-dim);
+            color: var(--red);
+            border: 1px solid rgba(255, 77, 106, 0.3);
+        }
+
+        .pay-paid {
+            background: var(--green-dim);
+            color: var(--green);
+            border: 1px solid rgba(0, 214, 143, 0.3);
+        }
+
+        .pay-unpaid {
+            background: var(--yellow-dim);
+            color: var(--yellow);
+            border: 1px solid rgba(255, 184, 0, 0.3);
+        }
+
+        /* Actions */
+        .card-actions {
+            padding: 12px 18px 16px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 10px;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .action-btn.start {
+            background: linear-gradient(135deg, var(--blue), #1A7AFF);
+            color: white;
+            box-shadow: 0 6px 20px rgba(59, 158, 255, 0.3);
+        }
+
+        .action-btn.complete {
+            background: linear-gradient(135deg, var(--purple), #7C4DFF);
+            color: white;
+            box-shadow: 0 6px 20px rgba(155, 107, 255, 0.3);
+        }
+
+        .action-btn.confirm-pay {
+            background: linear-gradient(135deg, var(--green), #00B87A);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 214, 143, 0.3);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Chat Modal */
+        /* ── قائمة المحادثات ── */
+        .chats-section {
+            padding: 20px;
+            display: none;
+            background: var(--bg);
+            min-height: calc(100vh - 140px);
+        }
+        .chats-section.active {
+            display: block;
+        }
+        .chat-conv-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .chat-conv-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--blue);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .chat-conv-item:hover {
+            transform: translateX(-4px);
+            background: var(--card2);
+            border-color: var(--blue);
+        }
+        .chat-conv-item:hover::after {
+            opacity: 1;
+        }
+        .chat-conv-item:hover {
+            border-color: var(--blue);
+        }
+        .chat-conv-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--blue-dim), var(--green-dim));
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            color: var(--blue);
+        }
+        .chat-conv-unread {
+            background: var(--green);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card2);
+            border-top: 1px solid var(--border);
+            display: flex;
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .bottom-nav-btn {
+            flex: 1;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+        .bottom-nav-btn.active {
+            color: var(--green);
+        }
+        .bottom-nav-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+        .bottom-nav-badge {
+            position: absolute;
+            top: 6px;
+            right: calc(50% - 20px);
+            background: var(--green);
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* تعديل padding الداشبورد لإفساح مجال للـ bottom nav */
+        #dashboard {
+            padding-bottom: 80px;
+        }
+        .chat-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chat-modal-overlay.open {
+            display: flex;
+        }
+
+        .chat-modal-box {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 460px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg);
+        }
+
+        .chat-input-row {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: var(--blue);
+        }
+
+        .chat-send-btn {
+            padding: 10px 16px;
+            background: linear-gradient(135deg, var(--blue), #1A7AFF);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .msg-customer {
+            align-self: flex-start;
+            max-width: 75%;
+            padding: 9px 13px;
+            border-radius: 14px 14px 14px 4px;
+            background: var(--card);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .msg-driver {
+            align-self: flex-end;
+            max-width: 75%;
+            padding: 9px 13px;
+            border-radius: 14px 14px 4px 14px;
+            background: linear-gradient(135deg, var(--blue), #1A7AFF);
+            color: white;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 3px;
+        }
+
+        .btn-chat {
+            background: linear-gradient(135deg, rgba(59, 158, 255, 0.15), rgba(59, 158, 255, 0.1));
+            border: 1px solid rgba(59, 158, 255, 0.4);
+            color: var(--blue);
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            padding: 13px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 14px;
+            font-family: 'Tajawal', sans-serif;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.ok {
+            background: var(--green);
+            color: #07090F;
+            box-shadow: 0 10px 30px rgba(0, 214, 143, 0.35);
+        }
+
+        .toast.err {
+            background: var(--red);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 77, 106, 0.35);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Pulse animation for pending */
+        @keyframes pulse-border {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(255, 184, 0, 0);
+            }
+        }
+
+        .order-card.is-pending {
+            animation: pulse-border 2.5s infinite;
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media(max-width:480px) {
+            .orders-area {
+                padding: 10px;
+            }
+
+            .map-btns {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            .card-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .order-total {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+
+            .action-btn {
+                font-size: 12px;
+                padding: 10px 8px;
+                min-width: 0;
+            }
+
+            .customer-name {
+                font-size: 1rem;
+            }
+
+            .total-amount {
+                font-size: 1rem;
+            }
+
+            .topbar {
+                padding: 10px 14px;
+            }
+
+            .login-box {
+                padding: 28px 20px;
+            }
+        }
+
+        @media(max-width:360px) {
+            .map-btns {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .action-btn {
+                font-size: 11px;
+            }
+        }
+    </style>
+    <base target="_blank">
+<script>
+/**
+ * ⚡ Firebase Utilities - محسّنات Firebase للاستقرار والأداء
+ * تم تطويره لحل مشاكل التعليق والبطء والجلسات المتقطعة
+ */
+
+// ═══════════════════════════════════════════════════════════════════
+// 🔧 إدارة الجلسات (Session Management)
+// ═══════════════════════════════════════════════════════════════════
+
+class SessionManager {
+    constructor(storageKey) {
+        this.storageKey = storageKey;
+        this.sessionTimeout = 24 * 60 * 60 * 1000; // 24 ساعة
+    }
+
+    save(data) {
+        try {
+            const sessionData = {
+                data,
+                timestamp: Date.now(),
+                expiresAt: Date.now() + this.sessionTimeout
+            };
+            localStorage.setItem(this.storageKey, JSON.stringify(sessionData));
+            return true;
+        } catch (e) {
+            console.warn('❌ خطأ في حفظ الجلسة:', e.message);
+            return false;
+        }
+    }
+
+    load() {
+        try {
+            const raw = localStorage.getItem(this.storageKey);
+            if (!raw) return null;
+
+            const session = JSON.parse(raw);
+            
+            // تحقق من انتهاء صلاحية الجلسة
+            if (Date.now() > session.expiresAt) {
+                this.clear();
+                return null;
+            }
+
+            return session.data;
+        } catch (e) {
+            console.warn('❌ خطأ في قراءة الجلسة:', e.message);
+            return null;
+        }
+    }
+
+    clear() {
+        try {
+            localStorage.removeItem(this.storageKey);
+            return true;
+        } catch (e) {
+            console.warn('❌ خطأ في مسح الجلسة:', e.message);
+            return false;
+        }
+    }
+
+    isValid() {
+        const session = this.load();
+        return session !== null;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ⏱️ إدارة الـ Listeners (Listener Management)
+// ═══════════════════════════════════════════════════════════════════
+
+class ListenerManager {
+    constructor() {
+        this.listeners = new Map();
+        this.timeouts = new Map();
+    }
+
+    /**
+     * إضافة listener مع timeout تلقائي
+     * @param {string} id - معرف فريد للـ listener
+     * @param {function} unsubscribe - دالة إلغاء الاشتراك من Firebase
+     * @param {number} timeout - المدة بالميلي ثانية (اختياري)
+     */
+    add(id, unsubscribe, timeout = null) {
+        // إذا كان هناك listener قديم، أغلقه أولاً
+        this.remove(id);
+
+        this.listeners.set(id, unsubscribe);
+
+        // إذا كان هناك timeout، اضبطه
+        if (timeout) {
+            const timeoutId = setTimeout(() => {
+                console.warn(`⏱️ انتهت مهلة الـ listener: ${id}`);
+                this.remove(id);
+            }, timeout);
+            this.timeouts.set(id, timeoutId);
+        }
+    }
+
+    /**
+     * إزالة listener معين
+     * @param {string} id - معرف الـ listener
+     */
+    remove(id) {
+        const unsubscribe = this.listeners.get(id);
+        if (unsubscribe && typeof unsubscribe === 'function') {
+            try {
+                unsubscribe();
+            } catch (e) {
+                console.warn(`❌ خطأ في إغلاق listener ${id}:`, e.message);
+            }
+        }
+
+        const timeoutId = this.timeouts.get(id);
+        if (timeoutId) {
+            clearTimeout(timeoutId);
+            this.timeouts.delete(id);
+        }
+
+        this.listeners.delete(id);
+    }
+
+    /**
+     * إزالة جميع الـ Listeners
+     */
+    removeAll() {
+        for (const id of this.listeners.keys()) {
+            this.remove(id);
+        }
+    }
+
+    /**
+     * الحصول على عدد الـ Listeners النشطة
+     */
+    count() {
+        return this.listeners.size;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// 🔄 إدارة الاتصال بـ Firebase (Connection Manager)
+// ═══════════════════════════════════════════════════════════════════
+
+class FirebaseConnectionManager {
+    constructor(auth, db) {
+        this.auth = auth;
+        this.db = db;
+        this.isOnline = navigator.onLine;
+        this.retryAttempts = 0;
+        this.maxRetries = 3;
+        this.retryDelay = 1000; // 1 ثانية
+        
+        // مراقبة الاتصال بالإنترنت
+        window.addEventListener('online', () => this.handleOnline());
+        window.addEventListener('offline', () => this.handleOffline());
+    }
+
+    handleOnline() {
+        console.log('✅ الاتصال بالإنترنت استعاد');
+        this.isOnline = true;
+        this.retryAttempts = 0;
+        // يمكن إضافة إعادة تحميل البيانات هنا
+    }
+
+    handleOffline() {
+        console.warn('❌ فقد الاتصال بالإنترنت');
+        this.isOnline = false;
+    }
+
+    /**
+     * تنفيذ استعلام مع إعادة محاولة تلقائية
+     * @param {function} queryFn - دالة الاستعلام
+     * @param {string} errorMsg - رسالة الخطأ
+     * @param {number} timeout - المدة بالميلي ثانية
+     */
+    async executeWithRetry(queryFn, errorMsg = 'خطأ في الاستعلام', timeout = 10000) {
+        if (!this.isOnline) {
+            throw new Error('❌ لا يوجد اتصال بالإنترنت');
+        }
+
+        for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
+            try {
+                return await Promise.race([
+                    queryFn(),
+                    new Promise((_, reject) =>
+                        setTimeout(() => reject(new Error('⏱️ انتهت مهلة الاستعلام')), timeout)
+                    )
+                ]);
+            } catch (error) {
+                console.warn(`⚠️ محاولة ${attempt + 1}/${this.maxRetries + 1} فشلت:`, error.message);
+
+                if (attempt === this.maxRetries) {
+                    throw new Error(errorMsg);
+                }
+
+                // انتظر قبل المحاولة التالية
+                await new Promise(resolve => setTimeout(resolve, this.retryDelay * (attempt + 1)));
+            }
+        }
+    }
+
+    /**
+     * إنشاء Anonymous Auth session
+     */
+    async ensureAnonymousAuth() {
+        try {
+            if (!this.auth.currentUser) {
+                await this.auth.signInAnonymously();
+                console.log('✅ تم إنشاء جلسة مجهولة');
+            }
+            return true;
+        } catch (error) {
+            console.error('❌ فشل إنشاء جلسة مجهولة:', error.message);
+            return false;
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// 📊 إدارة البيانات المخزنة مؤقتاً (Cache Manager)
+// ═══════════════════════════════════════════════════════════════════
+
+class CacheManager {
+    constructor(ttl = 5 * 60 * 1000) { // 5 دقائق افتراضياً
+        this.cache = new Map();
+        this.ttl = ttl;
+    }
+
+    set(key, value, customTtl = null) {
+        this.cache.set(key, {
+            value,
+            expiresAt: Date.now() + (customTtl || this.ttl)
+        });
+    }
+
+    get(key) {
+        const item = this.cache.get(key);
+        
+        if (!item) return null;
+
+        if (Date.now() > item.expiresAt) {
+            this.cache.delete(key);
+            return null;
+        }
+
+        return item.value;
+    }
+
+    clear() {
+        this.cache.clear();
+    }
+
+    has(key) {
+        return this.get(key) !== null;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// 📢 نظام الإشعارات (Toast Notification System)
+// ═══════════════════════════════════════════════════════════════════
+
+class NotificationManager {
+    constructor(containerId = 'toast') {
+        this.container = document.getElementById(containerId);
+        if (!this.container) {
+            console.warn('⚠️ لم يتم العثور على عنصر الإشعارات');
+        }
+    }
+
+    show(message, type = 'info', duration = 3500) {
+        if (!this.container) return;
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+
+        this.container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+            toast.classList.add('show');
+        });
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, duration);
+    }
+
+    success(message, duration = 3500) {
+        this.show(message, 'ok', duration);
+    }
+
+    error(message, duration = 3500) {
+        this.show(message, 'err', duration);
+    }
+
+    warning(message, duration = 3500) {
+        this.show(message, 'warn', duration);
+    }
+
+    loading(message) {
+        this.show(message, 'loading', 0);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// 🛡️ معالج الأخطاء (Error Handler)
+// ═══════════════════════════════════════════════════════════════════
+
+class ErrorHandler {
+    static getErrorMessage(error) {
+        if (typeof error === 'string') return error;
+
+        const code = error.code || error.message || '';
+
+        const errorMap = {
+            'permission-denied': '❌ ليس لديك صلاحية للوصول إلى هذه البيانات',
+            'not-found': '❌ البيانات المطلوبة غير موجودة',
+            'unavailable': '❌ الخدمة غير متاحة حالياً، حاول لاحقاً',
+            'unauthenticated': '❌ يجب تسجيل الدخول أولاً',
+            'invalid-argument': '❌ بيانات غير صحيحة',
+            'deadline-exceeded': '⏱️ انتهت مهلة الاستعلام، حاول مجدداً',
+            'network': '❌ خطأ في الاتصال بالإنترنت',
+        };
+
+        for (const [key, message] of Object.entries(errorMap)) {
+            if (code.includes(key)) return message;
+        }
+
+        return `❌ حدث خطأ: ${code || error.message || 'خطأ غير معروف'}`;
+    }
+
+    static log(error, context = '') {
+        console.error(`[${context}]`, error);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// 🔐 تشفير كلمات المرور (Password Hashing)
+// ═══════════════════════════════════════════════════════════════════
+
+class PasswordUtils {
+    static async hash(plainText) {
+        try {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(plainText);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch (error) {
+            console.error('❌ خطأ في تشفير كلمة المرور:', error);
+            throw error;
+        }
+    }
+
+    static async verify(plainText, hash) {
+        const newHash = await this.hash(plainText);
+        return newHash === hash;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// 📤 تصدير الوحدات
+// ═══════════════════════════════════════════════════════════════════
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        SessionManager,
+        ListenerManager,
+        FirebaseConnectionManager,
+        CacheManager,
+        NotificationManager,
+        ErrorHandler,
+        PasswordUtils
+    };
+}
+
+</script></head>
+
+<body>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- شاشة الدخول -->
+    <div id="loginScreen">
+        <div class="login-box">
+            <div class="speed-logo">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h1 class="login-title">وسام <span>مارت</span></h1>
+            <p class="login-sub">بوابة الموصلين ⚡</p>
+            <input type="text" id="uInput" class="inp" placeholder="اسم المستخدم" autocomplete="username">
+            <input type="password" id="pInput" class="inp" placeholder="كلمة المرور" autocomplete="current-password">
+            <p class="error-msg" id="errMsg">بيانات الدخول غير صحيحة</p>
+            <button class="btn-login" id="loginBtn" onclick="doLogin()">
+                <span id="loginBtnText">دخول ⚡</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- لوحة الموصل -->
+    <div id="dashboard">
+
+        <!-- Header -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="topbar-title">وسام مارت ⚡</div>
+                    <div class="topbar-name" id="driverName">-</div>
+                </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn-logout" onclick="doLogout()">خروج</button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-chip all"><span class="stat-num" id="stat-all">0</span> إجمالي</div>
+            <div class="stat-chip new"><span class="stat-num" id="stat-new">0</span> جديد ⏳</div>
+            <div class="stat-chip going"><span class="stat-num" id="stat-going">0</span> بالطريق 🚀</div>
+            <div class="stat-chip done"><span class="stat-num" id="stat-done">0</span> وصل 📦</div>
+            <div class="stat-chip paid"><span class="stat-num" id="stat-paid">0</span> مكتمل ✅</div>
+        </div>
+
+        <!-- قسم المحادثات -->
+        <div class="chats-section" id="chatsSection">
+            <div class="section-title" style="padding:0 0 20px; display:flex; align-items:center; gap:10px;">
+                <div style="width:36px; height:36px; border-radius:10px; background:var(--blue-dim); display:flex; align-items:center; justify-content:center; color:var(--blue);">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    </svg>
+                </div>
+                <h2 style="font-size:20px; font-weight:800; color:var(--text); margin:0;">محادثات العملاء</h2>
+            </div>
+            <div id="chatConvList">
+                <div style="text-align:center;padding:30px;color:var(--muted);">⏳ جاري التحميل...</div>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="orders-area">
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                طلباتي
+            </div>
+            <div id="ordersList">
+                <div class="empty-state">
+                    <div class="spinner" style="margin:0 auto 16px;width:36px;height:36px;border-width:3px;"></div>
+                    <p>جاري تحميل الطلبات...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- شريط التنقل السفلي -->
+    <div class="bottom-nav" id="bottomNav">
+        <button class="bottom-nav-btn active" id="navOrders" onclick="switchDriverTab('orders')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            الطلبات
+        </button>
+        <button class="bottom-nav-btn" id="navChats" onclick="switchDriverTab('chats')" style="position:relative;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+            </svg>
+            المحادثات
+        </button>
+    </div>
+    <!-- مودال الشات -->
+    <div class="chat-modal-overlay" id="chatModal">
+        <div class="chat-modal-box">
+            <div class="chat-header">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <button onclick="closeChatModal()" style="width:34px;height:34px;border-radius:50%;background:var(--bg);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <svg width="16" height="16" fill="none" stroke="var(--text)" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">👤</div>
+                    <div style="flex:1;">
+                        <p id="chatCustomerName" style="font-weight:800;color:var(--text);font-size:14px;margin:0;">العميل</p>
+                        <p style="font-size:11px;color:var(--green);margin:0;">محادثة الطلب</p>
+                    </div>
+                </div>
+                <!-- قائمة الخيارات -->
+                <div style="position:relative;">
+                    <button onclick="toggleChatOptions()" style="width:34px;height:34px;border-radius:50%;background:var(--bg);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                        <svg width="18" height="18" fill="none" stroke="var(--text)" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+                        </svg>
+                    </button>
+                    <div id="chatOptionsMenu" style="display:none;position:absolute;left:0;top:40px;background:var(--card2);border:1px solid var(--border);border-radius:12px;min-width:160px;z-index:10;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+                        <button onclick="deleteChatMessages()" style="width:100%;padding:12px 16px;background:none;border:none;color:#F87171;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-align:right;display:flex;align-items:center;gap:8px;">
+                            🗑️ حذف المحادثة
+                        </button>
+                        <button onclick="blockCustomer()" style="width:100%;padding:12px 16px;background:none;border:none;color:#F59E0B;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-align:right;display:flex;align-items:center;gap:8px;border-top:1px solid var(--border);">
+                            🚫 حظر العميل
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div style="text-align:center;color:var(--muted);font-size:12px;padding:8px;">لا توجد رسائل بعد</div>
+            </div>
+            <div class="chat-input-row">
+                <input class="chat-input" id="chatInput" type="text" placeholder="اكتب ردك للعميل..."
+                    onkeydown="if(event.key==='Enter')sendDriverMessage()">
+                <button class="chat-send-btn" onclick="sendDriverMessage()">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2N_lsZ7yyvT1kIydXFkW_fLVFH0kQRBk",
+            authDomain: "wessam-8ac1d.firebaseapp.com",
+            projectId: "wessam-8ac1d",
+            storageBucket: "wessam-8ac1d.firebasestorage.app",
+            messagingSenderId: "140878579052",
+            appId: "1:140878579052:web:53a52b34a176171cf6df49"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // ── إعداد Persistence محلي لضمان بقاء جلسة Auth عبر تحديث الصفحة ──
+        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+
+        // ⚡ Supabase للطلبات (سريع وبلا حدود)
+        const _supabase = window.supabase.createClient(
+            'https://bxbpzrpxbgmhkieqnovu.supabase.co',
+            'sb_publishable_hMmXQ8UYylTxMEa1TAongQ_Lkwy_NX4'
+        );
+
+        let currentDriver = null;
+        let currentDriverId = null;
+        let ordersUnsub = null;
+        let allProducts = [];
+
+        // ══════════════════════════════════════════
+        // جلسة localStorage — الحفظ / الاسترداد / المسح
+        // ══════════════════════════════════════════
+        const SESSION_KEY = 'wm_driver_session_v2';
+
+        function _saveSession() {
+            try {
+                localStorage.setItem(SESSION_KEY, JSON.stringify({
+                    driver: currentDriver,
+                    driverId: currentDriverId
+                }));
+            } catch (e) {}
+        }
+
+        function _clearSession() {
+            try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        }
+
+        function _loadSession() {
+            try {
+                const raw = localStorage.getItem(SESSION_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.driver && parsed.driverId) {
+                    currentDriver = parsed.driver;
+                    currentDriverId = parsed.driverId;
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        // ══════════════════════════════════════════
+        // onAuthStateChanged — معالجة انتهاء الجلسة وإعادة الدخول التلقائي
+        // ══════════════════════════════════════════
+        let _authInitialized = false;
+
+        auth.onAuthStateChanged(async (user) => {
+            if (!_authInitialized) {
+                _authInitialized = true;
+                // أول تشغيل للصفحة — حاول استعادة الجلسة من localStorage
+                if (!currentDriver && _loadSession()) {
+                    // المستخدم كان مسجلاً من قبل — أعد إنشاء Auth session ثم أدخله مباشرة
+                    try {
+                        if (!auth.currentUser) {
+                            await auth.signInAnonymously();
+                        }
+                        _enterDashboardUI();
+                    } catch (e) {
+                        // إذا فشل Auth لأي سبب اعرض شاشة الدخول
+                        _clearSession();
+                        currentDriver = null;
+                        currentDriverId = null;
+                    }
+                }
+            } else if (!user && currentDriver) {
+                // انتهت جلسة Auth بينما الموصل مدخّل — أعد إنشاؤها تلقائياً بدون logout
+                try {
+                    await auth.signInAnonymously();
+                } catch (e) {
+                    console.warn('Re-auth failed:', e);
+                }
+            }
+        });
+
+        // جلب المنتجات مرة واحدة (بعد auth لتفادي permission errors)
+        async function _loadProducts() {
+            try {
+                const { data, error } = await _supabase.from('products').select('id, name, image');
+                if (!error && data) { allProducts = data; }
+            } catch (e) { console.warn('products load error:', e); }
+        }
+
+        // ══════════════════════════════════════════
+        // Toast
+        // ══════════════════════════════════════════
+        function toast(msg, isErr) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast ' + (isErr ? 'err' : 'ok');
+            requestAnimationFrame(() => t.classList.add('show'));
+            setTimeout(() => t.classList.remove('show'), 3200);
+        }
+
+        // ══════════════════════════════════════════
+        // Chat
+        // ══════════════════════════════════════════
+        let currentChatOrderId = null;
+        let currentChatCustomerName = null;
+        let chatUnsubscribe = null;
+
+        function openChatModal(orderId, customerName) {
+            currentChatOrderId = orderId;
+            currentChatCustomerName = customerName;
+            document.getElementById('chatCustomerName').textContent = customerName || 'العميل';
+            document.getElementById('chatModal').classList.add('open');
+            listenChatMessages(orderId);
+        }
+        window.openChatModal = openChatModal;
+
+        function closeChatModal() {
+            document.getElementById('chatModal').classList.remove('open');
+            if (chatUnsubscribe) { chatUnsubscribe(); chatUnsubscribe = null; }
+            currentChatOrderId = null;
+        }
+        window.closeChatModal = closeChatModal;
+
+        function listenChatMessages(orderId) {
+            if (chatUnsubscribe) chatUnsubscribe();
+            // إخفاء الرسائل التي مر عليها أكثر من 24 ساعة للسائق والعميل
+            const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+            chatUnsubscribe = db.collection('chats').doc(orderId).collection('messages')
+                .orderBy('time', 'asc')
+                .onSnapshot(snap => {
+                    const container = document.getElementById('chatMessages');
+                    if (snap.empty) {
+                        container.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px;">لا توجد رسائل بعد</div>';
+                        return;
+                    }
+
+                    const recentMessages = snap.docs.filter(d => {
+                        const m = d.data();
+                        return m.time && m.time.toDate() > twentyFourHoursAgo;
+                    });
+
+                    if (recentMessages.length === 0) {
+                        container.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12px;padding:20px;">انتهت صلاحية هذه المحادثة (تُخفى بعد 24 ساعة)</div>';
+                        return;
+                    }
+
+                    container.innerHTML = recentMessages.map(d => {
+                        const m = d.data();
+                        const isDriver = m.sender === 'driver';
+                        const timeStr = m.time?.toDate
+                            ? m.time.toDate().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' })
+                            : '';
+                        return `<div class="${isDriver ? 'msg-driver' : 'msg-customer'}">
+                            ${m.text}
+                            <div class="msg-time">${timeStr}</div>
+                        </div>`;
+                    }).join('');
+                    container.scrollTop = container.scrollHeight;
+                });
+        }
+
+        // ===== قائمة المحادثات - التنقل =====
+        window.switchDriverTab = function(tab) {
+            const ordersArea = document.querySelector('.orders-area');
+            const statsBar = document.querySelector('.stats-bar');
+            const chatsSection = document.getElementById('chatsSection');
+            const navOrders = document.getElementById('navOrders');
+            const navChats = document.getElementById('navChats');
+            if (tab === 'orders') {
+                ordersArea.style.display = 'block';
+                statsBar.style.display = 'flex';
+                chatsSection.style.display = 'none';
+                navOrders.classList.add('active');
+                navChats.classList.remove('active');
+            } else {
+                ordersArea.style.display = 'none';
+                statsBar.style.display = 'none';
+                chatsSection.style.display = 'block';
+                chatsSection.classList.add('active');
+                navOrders.classList.remove('active');
+                navChats.classList.add('active');
+                loadDriverChats();
+            }
+        };
+
+        async function loadDriverChats() {
+            const list = document.getElementById('chatConvList');
+            if (!currentDriver) return;
+            list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--muted);">⏳ جاري التحميل...</div>';
+            try {
+                // محاولة جلب الطلبات بـ deliveryBoyId مع معالجة أخطاء الفهرسة
+                let snap;
+                try {
+                    snap = await db.collection('orders')
+                        .where('deliveryBoyId', '==', currentDriverId)
+                        .get();
+                } catch (e) {
+                    console.warn("Index error for deliveryBoyId, falling back to name search", e);
+                    snap = { empty: true };
+                }
+
+                // محاولة إضافية بـ driverId في حال كان مستخدماً في بعض الطلبات
+                if (snap.empty) {
+                    snap = await db.collection('orders')
+                        .where('driverId', '==', currentDriverId)
+                        .get();
+                }
+
+                // محاولة أخيرة بـ deliveryBoyName للطلبات القديمة جداً
+                if (snap.empty && currentDriver && currentDriver.fullName) {
+                    snap = await db.collection('orders')
+                        .where('deliveryBoyName', '==', currentDriver.fullName)
+                        .get();
+                }
+
+                // جلب الرسائل المباشرة التي قد لا ترتبط بطلب
+                const directChatSnap = await db.collection('chats').doc(currentDriverId).get();
+                let hasDirectChat = directChatSnap.exists;
+
+                if (snap.empty && !hasDirectChat) {
+                    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted);">💬 لا توجد محادثات بعد</div>';
+                    return;
+                }
+                // فحص الحظر
+                const blockedSnap = await db.collection('blockedUsers').doc(currentDriverId).get();
+                const blockedList = blockedSnap.exists ? (blockedSnap.data().users || []) : [];
+
+                // فرز الطلبات برمجياً حسب التاريخ (الأحدث أولاً) لتجنب أخطاء Index في Firestore
+                const sortedDocs = snap.docs.sort((a, b) => {
+                    const dateA = a.data().date?.seconds || 0;
+                    const dateB = b.data().date?.seconds || 0;
+                    return dateB - dateA;
+                });
+
+                let chatsHtml = '';
+                if (hasDirectChat) {
+                    chatsHtml += `
+                    <div class="chat-conv-item" onclick="openChatModal('${currentDriverId}','عميل (دردشة مباشرة)')" style="border-right: 4px solid var(--blue);">
+                        <div class="chat-conv-avatar" style="background:var(--blue-dim); color:var(--blue);">👤</div>
+                        <div style="flex:1;min-width:0;">
+                            <div style="font-weight:800;color:var(--text);font-size:16px;margin-bottom:2px;">دردشة مباشرة</div>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <span style="font-size:11px;padding:2px 8px;border-radius:6px;background:var(--bg2);color:var(--blue);border:1px solid var(--blue-dim);">💬 تواصل عام</span>
+                            </div>
+                        </div>
+                        <div style="text-align:left;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                            <div style="font-size:11px;color:var(--muted);background:var(--bg2);padding:2px 6px;border-radius:4px;">الآن</div>
+                            <div style="width:28px;height:28px;border-radius:50%;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;color:var(--blue);">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                chatsHtml += sortedDocs.map(d => {
+                    const o = d.data();
+                    const orderId = d.id;
+                    const customerName = o.name || 'عميل';
+                    const isBlocked = blockedList.includes(o.userId);
+                    const statusMap = {
+                        'pending': '⏳ قيد الانتظار',
+                        'assigned': '🚴 تم التعيين',
+                        'delivering': '🛵 جاري التوصيل',
+                        'delivered': '📦 وصل',
+                        'completed': '✅ مكتمل'
+                    };
+                    const statusLabel = statusMap[o.status] || o.status;
+                    return `
+                    <div class="chat-conv-item" onclick="openChatModal('${orderId}','${customerName.replace(/'/g,"\'")}')">
+                        <div class="chat-conv-avatar">${isBlocked ? '🚫' : '💬'}</div>
+                        <div style="flex:1;min-width:0;">
+                            <div style="font-weight:800;color:var(--text);font-size:16px;margin-bottom:2px;">${customerName}</div>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <span style="font-size:11px;padding:2px 8px;border-radius:6px;background:var(--bg2);color:var(--muted);border:1px solid var(--border);">${statusLabel}</span>
+                                ${isBlocked ? '<span style="font-size:10px;color:#F59E0B;font-weight:700;">🚫 محظور</span>' : ''}
+                            </div>
+                        </div>
+                        <div style="text-align:left;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                            <div style="font-size:11px;color:var(--muted);background:var(--bg2);padding:2px 6px;border-radius:4px;">${o.date?.toDate ? o.date.toDate().toLocaleDateString('ar-SA', {month:'short',day:'numeric'}) : ''}</div>
+                            <div style="width:28px;height:28px;border-radius:50%;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;color:var(--blue);">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+                list.innerHTML = chatsHtml;
+            } catch (e) {
+                console.error('loadDriverChats error:', e);
+                list.innerHTML = '<div style="text-align:center;padding:20px;color:#F87171;">❌ حدث خطأ</div>';
+            }
+        }
+
+        // ===== خيارات الشات (حذف / حظر) =====
+        window.toggleChatOptions = function() {
+            const menu = document.getElementById('chatOptionsMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        };
+
+        window.deleteChatMessages = async function() {
+            if (!currentChatOrderId) return;
+            document.getElementById('chatOptionsMenu').style.display = 'none';
+            
+            try {
+                // جلب آخر رسالة للتأكد من وقتها
+                const snap = await db.collection('chats').doc(currentChatOrderId).collection('messages').orderBy('time', 'desc').limit(1).get();
+                
+                if (!snap.empty) {
+                    const lastMsgTime = snap.docs[0].data().time?.toDate();
+                    const now = new Date();
+                    const diffHours = (now - lastMsgTime) / (1000 * 60 * 60);
+
+                    if (diffHours < 24) {
+                        const remaining = Math.ceil(24 - diffHours);
+                        alert(`⚠️ لا يمكنك حذف المحادثة إلا بعد مرور 24 ساعة على آخر رسالة لضمان جودة الخدمة.\nمتبقي: ${remaining} ساعة تقريباً.`);
+                        return;
+                    }
+                }
+
+                if (!confirm('هل تريد حذف جميع رسائل هذه المحادثة نهائياً؟')) return;
+                
+                const allMsgs = await db.collection('chats').doc(currentChatOrderId).collection('messages').get();
+                const batch = db.batch();
+                allMsgs.docs.forEach(d => batch.delete(d.ref));
+                await batch.commit();
+                toast('✅ تم حذف المحادثة بنجاح');
+            } catch (e) {
+                console.error(e);
+                toast('❌ خطأ في عملية الحذف', true);
+            }
+        };
+
+        window.blockCustomer = async function() {
+            if (!currentChatOrderId || !currentDriver) return;
+            document.getElementById('chatOptionsMenu').style.display = 'none';
+            try {
+                const orderDoc = await db.collection('orders').doc(currentChatOrderId).get();
+                const userId = orderDoc.data()?.userId;
+                if (!userId) { toast('❌ لا يمكن تحديد هوية العميل', true); return; }
+                if (!confirm('هل تريد حظر هذا العميل؟ لن يتمكن من التواصل معك.')) return;
+                await db.collection('blockedUsers').doc(currentDriverId).set({
+                    users: firebase.firestore.FieldValue.arrayUnion(userId)
+                }, { merge: true });
+                toast('🚫 تم حظر العميل');
+                closeChatModal();
+            } catch (e) {
+                toast('❌ خطأ في الحظر', true);
+            }
+        };
+
+        window.sendDriverMessage = async () => {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text || !currentChatOrderId) return;
+            input.value = '';
+            try {
+                await db.collection('chats').doc(currentChatOrderId).collection('messages').add({
+                    text,
+                    sender: 'driver',
+                    senderName: currentDriver?.fullName || 'الموصل',
+                    time: new Date()
+                });
+            } catch (e) { toast('خطأ في الإرسال', true); }
+        };
+
+        // ══════════════════════════════════════════
+        // حماية Brute Force
+        // ══════════════════════════════════════════
+        const _lAttempts = { count: 0, lockedUntil: 0 };
+        const _MAX_ATT = 8, _LOCK_MS = 10 * 60 * 1000;
+
+        async function _hashPass(plain) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(plain));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // ══════════════════════════════════════════
+        // LOGIN — الحل الجذري للمشكلة الأولى
+        // ══════════════════════════════════════════
+        async function doLogin() {
+            console.log('Login attempt started...');
+            const uVal = document.getElementById('uInput').value.trim();
+            const pVal = document.getElementById('pInput').value;
+            const btn = document.getElementById('loginBtn');
+            const errEl = document.getElementById('errMsg');
+            errEl.style.display = 'none';
+
+            // فحص قفل Brute Force
+            const now = Date.now();
+            if (_lAttempts.lockedUntil > now) {
+                const mins = Math.ceil((_lAttempts.lockedUntil - now) / 60000);
+                errEl.textContent = `تم تجاوز عدد المحاولات. حاول بعد ${mins} دقيقة.`;
+                errEl.style.display = 'block';
+                return;
+            }
+
+            if (!uVal || !pVal) {
+                errEl.textContent = 'أدخل اسم المستخدم وكلمة المرور';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            document.getElementById('loginBtnText').innerHTML =
+                '<span class="spinner" style="display:inline-block;vertical-align:middle;margin-left:6px;"></span> جاري الدخول...';
+
+            const resetBtn = () => {
+                btn.disabled = false;
+                document.getElementById('loginBtnText').textContent = 'دخول ⚡';
+            };
+            const showErr = (msg) => {
+                errEl.textContent = msg;
+                errEl.style.display = 'block';
+                resetBtn();
+            };
+
+            try {
+                // ── البحث عن الموصل في Firestore بـ 3 محاولات متتالية ──
+                const uLower = uVal.toLowerCase();
+                let snap = null;
+                let docData = null, docId = null;
+
+                // محاولة 1: بالأحرف الصغيرة
+                let { data: snapData, error: snapError } = await _supabase.from('delivery_boys').select('*').eq('username', uLower);
+                if (snapError) throw snapError;
+                // محاولة 2: بالنص الأصلي
+                if (!snapData || snapData.length === 0) {
+                    const { data: snapData2, error: snapError2 } = await _supabase.from('delivery_boys').select('*').eq('username', uVal);
+                    if (snapError2) throw snapError2;
+                    snapData = snapData2;
+                }
+                // محاولة 3: مسح شامل مع تطبيع النص
+                if (!snapData || snapData.length === 0) {
+                    const { data: allSnapData, error: allSnapError } = await _supabase.from('delivery_boys').select('*');
+                    if (allSnapError) throw allSnapError;
+                    const norm = s => (s || '').trim().replace(/[\u200B-\u200D\uFEFF\s]/g, '').toLowerCase();
+                    const inputNorm = norm(uVal);
+                    const matched = allSnapData.filter(d => norm(d.username || '') === inputNorm);
+                    if (matched.length > 0) {
+                        docData = matched[0];
+                        docId = matched[0].id;
+                    }
+                } else {
+                    docData = snapData[0];
+                    docId = snapData[0].id;
+                }
+
+                if (!docData) {
+                    showErr('اسم المستخدم غير موجود، تأكد من الكتابة');
+                    return;
+                }
+
+                // ── التحقق من كلمة المرور (hash أو plain text) ──
+                const storedPass = docData.password || '';
+                const hashedP = await _hashPass(pVal);
+                const hashedPLower = await _hashPass(pVal.toLowerCase());
+                let match = storedPass.length === 64
+                    ? (hashedP === storedPass || hashedPLower === storedPass)
+                    : (pVal === storedPass || pVal.trim() === storedPass.trim());
+
+                if (!match) {
+                    _lAttempts.count++;
+                    if (_lAttempts.count >= _MAX_ATT) {
+                        _lAttempts.lockedUntil = Date.now() + _LOCK_MS;
+                        _lAttempts.count = 0;
+                        showErr('تم تجاوز عدد المحاولات. حاول بعد 10 دقائق.');
+                    } else {
+                        showErr(`كلمة المرور غير صحيحة (${_MAX_ATT - _lAttempts.count} محاولة متبقية)`);
+                    }
+                    return;
+                }
+
+                // ── نجح الدخول ──
+                _lAttempts.count = 0;
+                currentDriverId = docId;
+                currentDriver = docData;
+
+                // حفظ الجلسة في localStorage أولاً
+                _saveSession();
+
+                // إنشاء Anonymous Auth session وانتظارها قبل أي شيء
+                await _ensureAnonymousAuth();
+
+                // الآن أدخل اللوحة بأمان
+                _enterDashboardUI();
+                resetBtn();
+
+            } catch (e) {
+                console.error('Login error:', e);
+                showErr('خطأ في الاتصال، تأكد من الإنترنت وحاول مجدداً');
+            }
+        }
+
+        // ── ضمان وجود Anonymous Auth session نشطة ──
+        async function _ensureAnonymousAuth() {
+            try {
+                if (!auth.currentUser) {
+                    await auth.signInAnonymously();
+                }
+            } catch (e) {
+                console.warn('signInAnonymously failed:', e);
+                // محاولة أخيرة بعد وقت قصير
+                await new Promise(r => setTimeout(r, 800));
+                try {
+                    if (!auth.currentUser) await auth.signInAnonymously();
+                } catch(e2) {
+                    console.error('Final auth attempt failed');
+                }
+            }
+        }
+
+
+
+        // ── تحديث واجهة اللوحة فقط (بدون auth) ──
+        function _enterDashboardUI() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'flex';
+            document.getElementById('driverName').textContent =
+                (currentDriver.fullName || 'موصل') + ' | ' + (currentDriver.phone || '');
+            // تحميل المنتجات بعد تأكيد Auth
+            _loadProducts();
+            listenOrders();
+
+        }
+
+        // ══════════════════════════════════════════
+        // LOGOUT
+        // ══════════════════════════════════════════
+        function doLogout() {
+            if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
+            if (chatUnsubscribe) { chatUnsubscribe(); chatUnsubscribe = null; }
+            _clearSession();
+            auth.signOut().catch(() => {});
+            currentDriver = null;
+            currentDriverId = null;
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('ordersList').innerHTML = '';
+            document.getElementById('uInput').value = '';
+            document.getElementById('pInput').value = '';
+        }
+
+        // ══════════════════════════════════════════
+        // LISTEN ORDERS — الحل الجذري للمشكلة الثانية
+        // ══════════════════════════════════════════
+        function listenOrders() {
+            if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
+
+            // ── دالة الترتيب والعرض ──
+            const sortAndRender = (orders) => {
+                const priority = { pending: 0, assigned: 0, delivering: 1, delivered: 2, completed: 3 };
+                orders.sort((a, b) => (priority[a.status] || 0) - (priority[b.status] || 0));
+                updateStats(orders);
+                renderOrders(orders);
+            };
+
+            // ── دالة جمع النتائج من استعلامات متعددة بدون تكرار ──
+            const mergeSnapshots = (...snapshots) => {
+                const map = new Map();
+                for (const snap of snapshots) {
+                    if (!snap || snap.empty) continue;
+                    for (const doc of snap.docs) {
+                        if (!map.has(doc.id)) {
+                            map.set(doc.id, { id: doc.id, ...doc.data() });
+                        }
+                    }
+                }
+                return Array.from(map.values());
+            };
+
+            // ── معالجة الأخطاء ──
+            const handleError = (error) => {
+                console.error('خطأ في تحميل الطلبات:', error.code || error);
+                if (error.code === 'permission-denied') {
+                    // إعادة محاولة بعد تجديد Auth
+                    _ensureAnonymousAuth().then(() => {
+                        setTimeout(() => listenOrders(), 1500);
+                    });
+                    return;
+                }
+                document.getElementById('ordersList').innerHTML = `
+                    <div class="empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--red);">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <p style="font-weight:700;margin-bottom:6px;color:var(--red);">تعذّر تحميل الطلبات</p>
+                        <p style="font-size:13px;">تأكد من اتصال الإنترنت ثم أعد المحاولة</p>
+                        <button onclick="listenOrders()"
+                            style="margin-top:14px;padding:10px 22px;background:var(--blue);color:white;border:none;
+                                   border-radius:10px;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:700;font-size:14px;">
+                            🔄 إعادة المحاولة
+                        </button>
+                    </div>`;
+            };
+
+            // ══════════════════════════════════════
+            // الاستعلام الرئيسي: بـ deliveryBoyId (UID Firestore الموصل)
+            // هذا هو المعيار الأساسي — يتطابق مع ما يحفظه المتجر
+            // ══════════════════════════════════════
+            ordersUnsub = db.collection('orders')
+                .where('deliveryBoyId', '==', currentDriverId)
+                .onSnapshot(async (snapById) => {
+
+                    // Fallback 1: بـ driverId (في حال حُفظ بهذا الاسم في بعض الطلبات)
+                    let snapByDriverId = { empty: true, docs: [] };
+                    try {
+                        snapByDriverId = await db.collection('orders')
+                            .where('driverId', '==', currentDriverId)
+                            .get();
+                    } catch (e) {}
+
+                    // Fallback 2: بـ deliveryBoyName (يغطي الطلبات القديمة)
+                    let snapByName = { empty: true, docs: [] };
+                    try {
+                        snapByName = await db.collection('orders')
+                            .where('deliveryBoyName', '==', currentDriver.fullName)
+                            .get();
+                    } catch (e) {}
+
+                    // Fallback 3: بـ driverName (حقل بديل)
+                    let snapByDriverName = { empty: true, docs: [] };
+                    try {
+                        snapByDriverName = await db.collection('orders')
+                            .where('driverName', '==', currentDriver.fullName)
+                            .get();
+                    } catch (e) {}
+
+                    const combined = mergeSnapshots(
+                        snapById,
+                        snapByDriverId,
+                        snapByName,
+                        snapByDriverName
+                    );
+                    sortAndRender(combined);
+
+                }, handleError);
+        }
+
+        // Stats
+        function updateStats(orders) {
+            document.getElementById('stat-all').textContent = orders.length;
+            document.getElementById('stat-new').textContent =
+                orders.filter(o => o.status === 'pending' || o.status === 'assigned').length;
+            document.getElementById('stat-going').textContent =
+                orders.filter(o => o.status === 'delivering').length;
+            document.getElementById('stat-done').textContent =
+                orders.filter(o => o.status === 'delivered').length;
+            document.getElementById('stat-paid').textContent =
+                orders.filter(o => o.status === 'completed').length;
+        }
+
+        // Render orders list
+        function renderOrders(orders) {
+            const list = document.getElementById('ordersList');
+            if (!orders.length) {
+                list.innerHTML = `<div class="empty-state">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+      </svg>
+      <p style="font-weight:700;margin-bottom:6px;">لا توجد طلبات مسندة لك</p>
+      <p style="font-size:13px;">سيتم إشعارك فور تعيين طلب جديد</p>
+    </div>`;
+                return;
+            }
+            list.innerHTML = orders.map(o => buildCard(o)).join('');
+        }
+
+        // Status info
+        function statusInfo(s) {
+            if (s === 'pending' || s === 'assigned')
+                return { cls: 's-pending', icon: '⏳', label: 'قيد الانتظار' };
+            if (s === 'delivering')
+                return { cls: 's-delivering', icon: '🚀', label: 'بالطريق' };
+            if (s === 'delivered')
+                return { cls: 's-delivered', icon: '📦', label: 'وصل - انتظار الدفع' };
+            return { cls: 's-completed', icon: '✅', label: 'مكتمل ومدفوع' };
+        }
+
+        // Build map links
+        function mapLinks(lat, lng) {
+            if (!lat || !lng) return `<p class="no-location">📍 لا يوجد موقع محدد</p>`;
+            const androidUrl = `google.navigation:q=${lat},${lng}`;
+            const iosUrl = `comgooglemaps://?daddr=${lat},${lng}&directionsmode=driving`;
+            const webUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
+            return `
+    <p class="loc-title">📍 موقع العميل — اختر التطبيق للتنقل</p>
+    <div class="map-btns">
+      <a href="${androidUrl}" class="map-btn android">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341l1.09-1.888a.5.5 0 00-.866-.5l-1.104 1.912A7.956 7.956 0 0112 14c-1.563 0-3.023.45-4.243 1.223l.001-.001L6.655 13.31a.5.5 0 10-.866.5l1.09 1.888A8 8 0 004 22h16a8 8 0 00-2.477-6.659zM8.5 20a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2zM15.5 8l1.5-3h-10l1.5 3h7z"/></svg>
+        أندرويد
+      </a>
+      <a href="${iosUrl}" class="map-btn ios">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.18 1.27-2.16 3.8.03 3.02 2.65 4.03 2.68 4.04l-.07.28zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        أيفون
+      </a>
+      <a href="${webUrl}" target="_blank" class="map-btn web">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+        ويب
+      </a>
+    </div>`;
+        }
+
+        // Build single card
+        function buildCard(o) {
+            const st = statusInfo(o.status);
+            const isPending = o.status === 'pending' || o.status === 'assigned';
+            const lat = o.location?.lat;
+            const lng = o.location?.lng;
+
+            // Items
+            const itemsHtml = o.items ? o.items.map(i => {
+                const prod = allProducts.find(p => p.name === i.name);
+                const imgHtml = prod?.image
+                    ? `<img src="${prod.image}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" onerror="this.style.display='none'">`
+                    : `<div style="width:48px;height:48px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;">📦</div>`;
+                return `<div class="item-row">
+      ${imgHtml}
+      <div style="flex:1;margin-right:10px;">
+        <div class="item-name">${i.name} ${i.selectedOption ? `<span class="item-opt">(${i.selectedOption})</span>` : ''}</div>
+      </div>
+      <span class="item-qty">x${i.qty}</span>
+    </div>`;
+            }).join('') : '';
+
+            // Payment badges
+            const payMethod = o.paymentMethod === 'transfer'
+                ? '<span class="pay-badge pay-transfer">💳 تحويل بنكي</span>'
+                : '<span class="pay-badge pay-cash">💵 كاش</span>';
+            const payStatus = o.deliveryPaid
+                ? '<span class="pay-badge pay-paid">✅ الحساب مدفوع</span>'
+                : '<span class="pay-badge pay-unpaid">⏳ لم يُدفع الحساب</span>';
+
+            // Action buttons
+            let actions = '';
+            if (isPending) {
+                actions = `<button class="action-btn start" onclick="startDelivery('${o.id}')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>
+      ابدأ التوصيل
+    </button>`;
+            }
+            if (o.status === 'delivering') {
+                actions = `<button class="action-btn complete" onclick="completeDelivery('${o.id}')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+      </svg>
+      وصلت للعميل
+    </button>`;
+            }
+            if (o.status === 'delivered') {
+                actions = `<button class="action-btn confirm-pay" onclick="confirmPayment('${o.id}')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+      </svg>
+      تأكيد استلام الدفع
+    </button>`;
+            }
+
+            const chatBtn = `
+    <button class="action-btn btn-chat" onclick="openChatModal('${o.id}','${(o.name || 'العميل').replace(/'/g, "\\'")}')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+      </svg>
+      شات مع العميل
+    </button>`;
+
+            const deleteBtn = o.status === 'completed' ? `
+    <button class="action-btn delete" onclick="deleteOrder('${o.id}')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+      </svg>
+      حذف الطلب
+    </button>` : '';
+
+            return `
+    <div class="order-card ${isPending ? 'is-pending' : ''}">
+      <div class="card-header">
+        <div>
+          <div class="customer-name">${o.name || 'بدون اسم'}</div>
+          <div class="customer-phone">${o.phone || ''}</div>
+          <div class="customer-address">${o.addressText || ''}</div>
+          <div style="margin-top:6px;">
+            <span class="status-badge ${st.cls}">${st.icon} ${st.label}</span>
+          </div>
+        </div>
+        <div class="order-total">
+          <div class="total-amount">${o.total || 0} ريال</div>
+          <div class="delivery-fee">رسوم التوصيل: ${o.deliveryFee || 0} ريال</div>
+        </div>
+      </div>
+      ${itemsHtml ? `<div class="card-items">${itemsHtml}</div>` : ''}
+      <div class="card-location">${mapLinks(lat, lng)}</div>
+      <div class="card-payment">${payMethod} ${payStatus}</div>
+      ${o.paymentMethod === 'transfer' && o.receiptBase64 ? `
+      <div style="margin:10px 0;padding:10px;background:var(--bg2);border-radius:10px;border:1px dashed var(--primary);">
+        <p style="font-size:12px;color:var(--primary);font-weight:700;margin-bottom:6px;">📎 إيصال التحويل البنكي:</p>
+        <a href="${o.receiptBase64}" target="_blank">
+          <img src="${o.receiptBase64}" style="max-width:100%;border-radius:8px;cursor:pointer;" alt="إيصال التحويل">
+        </a>
+        <p style="font-size:11px;color:#888;margin-top:4px;text-align:center;">اضغط على الصورة لتكبيرها</p>
+      </div>` : ''}
+      ${(actions || chatBtn || deleteBtn) ? `<div class="card-actions">${actions}${chatBtn}${deleteBtn}</div>` : ''}
+    </div>`;
+        }
+
+        // ══════════════════════════════════════════
+        // Actions على الطلبات
+        // ══════════════════════════════════════════
+        async function startDelivery(id) {
+            try {
+                await db.collection('orders').doc(id).update({ status: 'delivering', deliveryStartedAt: new Date() });
+                const { error: updateError } = await _supabase.from('delivery_boys').update({ status: 'busy' }).eq('id', currentDriverId);
+                if (updateError) throw updateError;
+                toast('🚀 تم بدء التوصيل!');
+            } catch (e) { toast('خطأ في التحديث: ' + e.message, true); }
+        }
+
+        async function completeDelivery(id) {
+            try {
+                await db.collection('orders').doc(id).update({ status: 'delivered', deliveryCompletedAt: new Date() });
+                toast('📦 تم التوصيل! انتظر تأكيد الدفع');
+            } catch (e) { toast('خطأ: ' + e.message, true); }
+        }
+
+        async function confirmPayment(id) {
+            try {
+                await db.collection('orders').doc(id).update({
+                    status: 'completed',
+                    deliveryPaid: true,
+                    paymentReceivedAt: new Date()
+                });
+                const { data: driverData, error: fetchError } = await _supabase.from('delivery_boys').select('total_deliveries').eq('id', currentDriverId).single();
+                if (fetchError) throw fetchError;
+                const prev = driverData?.total_deliveries || 0;
+                const { error: updateError } = await _supabase.from('delivery_boys').update({ total_deliveries: prev + 1, status: 'available' }).eq('id', currentDriverId);
+                if (updateError) throw updateError;
+                toast('✅ تم تأكيد الدفع وإتمام الطلب!');
+            } catch (e) { toast('خطأ: ' + e.message, true); }
+        }
+
+        async function deleteOrder(id) {
+            if (!confirm('هل تريد حذف هذا الطلب؟\nلا يمكن التراجع عن الحذف.')) return;
+            try {
+                await db.collection('orders').doc(id).delete();
+                toast('🗑️ تم حذف الطلب');
+            } catch (e) { toast('خطأ في الحذف', true); }
+        }
+
+        // ── Enter key shortcuts ──
+        document.getElementById('pInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+        document.getElementById('uInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('pInput').focus(); });
+
+    </script>
+</body>
+</html>
